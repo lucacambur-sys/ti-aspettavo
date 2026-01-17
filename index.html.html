@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ti Aspettavo - VR Experience</title>
+<meta name="description" content="Stanza VR per la parabola del Figlio Prodigo">
+<script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+</head>
+<body>
+
+<a-scene>
+<a-assets>
+<video id="prodigalVideo" src="Ti Aspettavo.mp4" autoplay loop="true" crossorigin="anonymous" playsinline webkit-playsinline></video>
+</a-assets>
+
+<a-sky color="#1a1a1a"></a-sky>
+
+<a-video
+src="#prodigalVideo"
+width="16"
+height="9"
+position="0 2.5 -8"
+rotation="0 0 0">
+</a-video>
+
+<a-plane
+position="0 0 -4"
+rotation="-90 0 0"
+width="30"
+height="30"
+color="#333"
+material="roughness: 1; metalness: 0">
+</a-plane>
+
+<a-light type="ambient" color="#bbb"></a-light>
+<a-light type="directional" color="#ffffff" intensity="0.6" position="-1 1 2"></a-light>
+
+<a-entity camera look-controls position="0 1.6 0">
+<a-cursor color="#FF0000" scale="0.5 0.5 0.5"></a-cursor>
+</a-entity>
+
+<a-text
+value="Ti Aspettavo..."
+align="center"
+position="0 5 -7.5"
+scale="2 2 2"
+color="#FFCC00">
+</a-text>
+
+</a-scene>
+
+<script>
+document.body.addEventListener('click', function () {
+var v = document.querySelector('#prodigalVideo');
+v.play();
+});
+</script>
+</body>
+</html>
